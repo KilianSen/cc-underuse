@@ -1,0 +1,7 @@
+{
+  "name": "cc-underuse",
+  "version": "0.1.0",
+  "description": "Soft quota for Claude Code usage: ambient 5-hour + weekly awareness with per-instance pacing profiles. Never hard-blocks.",
+  "author": { "name": "kilian" },
+  "hooks": "./hooks/hooks.json"
+}
