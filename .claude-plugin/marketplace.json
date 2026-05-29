@@ -1,0 +1,15 @@
+{
+  "name": "cc-underuse",
+  "owner": { "name": "kilian" },
+  "metadata": {
+    "description": "Single-plugin marketplace for cc-underuse, a soft-quota usage plugin for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "cc-underuse",
+      "source": "./",
+      "description": "Soft quota for Claude Code usage: ambient 5-hour + weekly awareness with per-instance pacing profiles. Never hard-blocks.",
+      "version": "0.1.0"
+    }
+  ]
+}

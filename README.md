@@ -30,18 +30,48 @@ Pure Node.js, zero dependencies.
    token in `~/.claude/.credentials.json`. Any failure degrades silently to the last cached
    value.
 
-## Install
+## Install (from a clone)
 
-1. Install/enable the plugin (the hooks and `/cc-*` commands load automatically).
-2. Run **`/cc-underuse-setup`**. It seeds `~/.claude/cc-underuse/config.json` and adds the
-   status line to `~/.claude/settings.json`:
+Plugin commands are namespaced under the plugin name, so they are
+`/cc-underuse:cc-usage` and `/cc-underuse:cc-underuse-setup`.
+
+### Option A — `--plugin-dir` (recommended for a clone)
+
+Loads the plugin straight from your checkout. Best for iteration, and the status-line path
+stays stable (your clone, not the ephemeral plugin cache).
+
+```sh
+claude --plugin-dir /path/to/cc-underuse
+```
+
+To avoid passing the flag every time, wrap it in a shell alias/function.
+
+### Option B — permanent install via the bundled marketplace
+
+The repo ships a `.claude-plugin/marketplace.json` declaring itself as a single-plugin
+marketplace, so it can be installed persistently:
+
+```
+/plugin marketplace add /path/to/cc-underuse
+/plugin install cc-underuse@cc-underuse
+```
+
+> Caveat: a marketplace install copies the plugin into `~/.claude/plugins/cache/...`, and
+> that path changes on every update. Because setup writes an **absolute** status-line path,
+> re-run `/cc-underuse:cc-underuse-setup` after each plugin update. Option A avoids this.
+
+### Then, with either option
+
+1. Run **`/cc-underuse:cc-underuse-setup`**. It seeds `~/.claude/cc-underuse/config.json` and
+   adds the status line to `~/.claude/settings.json`:
    ```json
    "statusLine": { "type": "command", "command": "node \"<plugin>/scripts/statusline.js\"", "padding": 0 }
    ```
    (An absolute path is used because the status line is not a plugin-managed process.)
-3. Run `/reload` or restart Claude Code.
+2. Run `/reload` (or restart Claude Code) so the status line takes effect.
 
-Use **`/cc-usage`** any time to print current usage, the active profile, and per-bucket severity.
+Use **`/cc-underuse:cc-usage`** any time to print current usage, the active profile, and
+per-bucket severity.
 
 ## Profiles & assignment
 
